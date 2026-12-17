@@ -24,3 +24,8 @@ python -m unittest discover -v
 
 ## Author
 Oleksii Miatelskyi — Systems & Reliability Engineer, Port Alberni, BC, Canada.
+
+## Extended analysis
+- Hazard rate, conditional reliability after surviving to a given age
+- Failure-mode reading from the shape parameter (infant mortality / random / wear-out)
+- Expected failures for a fleet of units over a horizon
