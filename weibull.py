@@ -44,3 +44,15 @@ def b_life(p: float, beta: float, eta: float) -> float:
 
 def mttf(beta: float, eta: float) -> float:
     return eta * math.gamma(1.0 + 1.0 / beta)
+
+def hazard_rate(t: float, beta: float, eta: float) -> float:
+    return (beta/eta) * ((t/eta) ** (beta-1))
+def conditional_reliability(t: float, age: float, beta: float, eta: float) -> float:
+    """Probability of surviving t more hours after already surviving to age."""
+    return reliability(age+t, beta, eta) / reliability(age, beta, eta)
+def failure_mode(beta: float) -> str:
+    if beta < 0.9: return "infant mortality (decreasing failure rate)"
+    if beta <= 1.1: return "random failures (constant failure rate)"
+    return "wear-out (increasing failure rate)"
+def fleet_expected_failures(n_units: int, t: float, beta: float, eta: float) -> float:
+    return round(n_units * failure_probability(t, beta, eta), 3)
